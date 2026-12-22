@@ -1,7 +1,6 @@
 ﻿using System.Reflection;
 using Autofac;
 using DustInTheWind.ConsoleTools.Commando.Metadata;
-using DustInTheWind.ConsoleTools.Commando.Parsing;
 using DustInTheWind.ConsoleTools.Commando.Routing;
 using DustInTheWind.ConsoleTools.Commando.Syntax;
 
@@ -15,11 +14,11 @@ public static class DependencyContainerSetup
 {
 	/// <summary>
 	/// Registers the Commando services, the built-in commands and the commands and views found in the
-	/// specified assemblies, using the default command line syntax, <see cref="CliSyntax"/>.
+	/// specified assemblies, using the default command line syntax, <see cref="PosixSyntax"/>.
 	/// </summary>
 	public static void RegisterCommando(this ContainerBuilder containerBuilder, params Assembly[] assemblies)
 	{
-		RegisterCommando(containerBuilder, typeof(CliSyntax), assemblies);
+		RegisterCommando(containerBuilder, typeof(PosixSyntax), assemblies);
 	}
 
 	/// <summary>
