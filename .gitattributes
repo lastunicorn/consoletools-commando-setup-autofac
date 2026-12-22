@@ -1,2 +1,7 @@
-* text=auto
-*.cs text eol=crlf
+# Store text files with LF and check them out with LF on every OS,
+# whatever each machine's core.autocrlf says.
+* text=auto eol=lf
+
+# Windows batch files need CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf

@@ -4,7 +4,7 @@ Conventions for the C# code. `.editorconfig` holds the formatting settings, and 
 
 ## Files and namespaces
 
-- Indent with tabs. `.cs` files use CRLF line endings and no final newline.
+- Indent with tabs. Files use LF line endings, and `.cs` files have no final newline.
 - Put one type per file, named after it.
 - Namespaces are file-scoped and match the folder.
 - `using` directives go outside the namespace, `System` first.
