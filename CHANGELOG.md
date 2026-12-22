@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v3.0.0-alpha.2
+
 - [none] Moved from the ConsoleTools.Commando repository, with its two demos. It references
   ConsoleTools.Commando 3.0.0-alpha as NuGet packages and keeps the package ID
   ConsoleTools.Commando.Setup.Autofac.
