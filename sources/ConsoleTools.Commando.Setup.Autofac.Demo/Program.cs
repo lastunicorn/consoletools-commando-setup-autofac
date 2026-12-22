@@ -1,9 +1,19 @@
+﻿using Autofac;
+
 namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo;
 
+/// <summary>
+/// Note: The suggested setup approach is the one using <see cref="ApplicationBuilder"/>.
+/// </summary>
 internal static class Program
 {
-	internal static async Task Main(string[] args)
+	private static async Task Main(string[] args)
 	{
-		await Task.CompletedTask;
+		IContainer container = Setup.ConfigureServices();
+
+		await using ILifetimeScope lifetimeScope = container.BeginLifetimeScope();
+
+		Application application = lifetimeScope.Resolve<Application>();
+		await application.RunAsync(args);
 	}
 }

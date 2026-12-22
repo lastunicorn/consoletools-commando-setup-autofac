@@ -3,9 +3,13 @@
 	<PropertyGroup>
 		<AssemblyName>DustInTheWind.$(MSBuildProjectName)</AssemblyName>
 		<RootNamespace>DustInTheWind.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+		<PackageId>$(MSBuildProjectName)</PackageId>
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Autofac" />
+		<PackageReference Include="ConsoleTools.Commando" />
+		<PackageReference Include="ConsoleTools.Commando.Parsing" />
 		<PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
 	</ItemGroup>
 

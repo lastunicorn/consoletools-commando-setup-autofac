@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       package_version:
-        description: "Stable package version (required for manual runs)"
+        description: "Package version, like 1.2.3 or 1.2.3-alpha.1 (required for manual runs)"
         required: true
         type: string
 
@@ -41,12 +41,13 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_PACKAGE_VERSION: ${{ github.event.inputs.package_version }}
         run: |
-          stable_tag_pattern='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
-          stable_version_pattern='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          semver='(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?'
+          tag_pattern="^v${semver}\$"
+          version_pattern="^${semver}\$"
 
           if [ "$EVENT_NAME" = "push" ]; then
-            if ! [[ "$REF_NAME" =~ $stable_tag_pattern ]]; then
-              echo "Expected strict stable tag format vMAJOR.MINOR.PATCH, got '$REF_NAME'."
+            if ! [[ "$REF_NAME" =~ $tag_pattern ]]; then
+              echo "Expected tag format vMAJOR.MINOR.PATCH or vMAJOR.MINOR.PATCH-PRERELEASE, got '$REF_NAME'."
               exit 1
             fi
             version="${REF_NAME#v}"
@@ -55,16 +56,18 @@ jobs:
           fi
 
           if [ -z "$version" ]; then
-            echo "No package version resolved. Use a vMAJOR.MINOR.PATCH tag or set workflow input 'package_version'."
+            echo "No package version resolved. Use a vMAJOR.MINOR.PATCH[-PRERELEASE] tag or set workflow input 'package_version'."
             exit 1
           fi
 
-          if ! [[ "$version" =~ $stable_version_pattern ]]; then
-            echo "Invalid version '$version'. Only stable MAJOR.MINOR.PATCH is allowed."
+          if ! [[ "$version" =~ $version_pattern ]]; then
+            echo "Invalid version '$version'. Expected MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-PRERELEASE."
             exit 1
           fi
 
           echo "package_version=$version" >> "$GITHUB_OUTPUT"
+          # Assembly and file versions must be numeric, so they drop the prerelease label.
+          echo "assembly_version=${version%%-*}" >> "$GITHUB_OUTPUT"
 
       - name: Build
         run: |
@@ -72,8 +75,8 @@ jobs:
             -p:ContinuousIntegrationBuild=true \
             -p:Version="${{ steps.version.outputs.package_version }}" \
             -p:PackageVersion="${{ steps.version.outputs.package_version }}" \
-            -p:AssemblyVersion="${{ steps.version.outputs.package_version }}" \
-            -p:FileVersion="${{ steps.version.outputs.package_version }}" \
+            -p:AssemblyVersion="${{ steps.version.outputs.assembly_version }}" \
+            -p:FileVersion="${{ steps.version.outputs.assembly_version }}" \
             -p:InformationalVersion="${{ steps.version.outputs.package_version }}" \
             -p:IncludeSourceRevisionInInformationalVersion=false
 
@@ -97,8 +100,8 @@ jobs:
             -p:SymbolPackageFormat=snupkg \
             -p:Version="${{ steps.version.outputs.package_version }}" \
             -p:PackageVersion="${{ steps.version.outputs.package_version }}" \
-            -p:AssemblyVersion="${{ steps.version.outputs.package_version }}" \
-            -p:FileVersion="${{ steps.version.outputs.package_version }}" \
+            -p:AssemblyVersion="${{ steps.version.outputs.assembly_version }}" \
+            -p:FileVersion="${{ steps.version.outputs.assembly_version }}" \
             -p:InformationalVersion="${{ steps.version.outputs.package_version }}" \
             -p:IncludeSourceRevisionInInformationalVersion=false
 

@@ -1,50 +1,67 @@
 # ConsoleTools.Commando.Setup.Autofac
 
-[![GitHub Repo](https://img.shields.io/badge/github-repo-blue?logo=github)](https://github.com/lastunicorn/consoletools-commando-setup-autofac) [![GitHub Build](https://img.shields.io/github/actions/workflow/status/lastunicorn/consoletools-commando-setup-autofac/build-master.yml?logo=github)](https://github.com/lastunicorn/consoletools-commando-setup-autofac/actions/workflows/build-master.yml) [![NuGet Version](https://img.shields.io/nuget/v/DustInTheWind.ConsoleTools.Commando.Setup.Autofac?logo=nuget)](https://www.nuget.org/packages/DustInTheWind.ConsoleTools.Commando.Setup.Autofac) [![NuGet Downloads](https://img.shields.io/nuget/dt/DustInTheWind.ConsoleTools.Commando.Setup.Autofac?logo=nuget)](https://www.nuget.org/packages/DustInTheWind.ConsoleTools.Commando.Setup.Autofac)
+[![GitHub Repo](https://img.shields.io/badge/github-repo-blue?logo=github)](https://github.com/lastunicorn/consoletools-commando-setup-autofac) [![GitHub Build](https://img.shields.io/github/actions/workflow/status/lastunicorn/consoletools-commando-setup-autofac/build-master.yml?logo=github)](https://github.com/lastunicorn/consoletools-commando-setup-autofac/actions/workflows/build-master.yml) [![NuGet Version](https://img.shields.io/nuget/v/ConsoleTools.Commando.Setup.Autofac?logo=nuget)](https://www.nuget.org/packages/ConsoleTools.Commando.Setup.Autofac) [![NuGet Downloads](https://img.shields.io/nuget/dt/ConsoleTools.Commando.Setup.Autofac?logo=nuget)](https://www.nuget.org/packages/ConsoleTools.Commando.Setup.Autofac)
 
 `ConsoleTools.Commando.Setup.Autofac` is a .NET library that configures a ConsoleTools.Commando application to use Autofac as its dependency injection container.
-
-{Optional: one sentence about the external system or context the library integrates with, with a link.}
 
 ## Installation
 
 Package Manager:
 
 ```powershell
-Install-Package DustInTheWind.ConsoleTools.Commando.Setup.Autofac
+Install-Package ConsoleTools.Commando.Setup.Autofac
 ```
 
 .NET CLI:
 
 ```bash
-dotnet add package DustInTheWind.ConsoleTools.Commando.Setup.Autofac
+dotnet add package ConsoleTools.Commando.Setup.Autofac
 ```
+
+> **Note**
+>
+> - The `ConsoleTools.Commando` package will be automatically included.
 
 ## Runtime Requirements
 
 - Library target framework: `.NET 8.0` (`net8.0`)
 
-## Features
-
-- **{Feature 1}** - {brief description}
-- **{Feature 2}** - {brief description}
-
 ## Quick Start
 
-{One or more sub-sections showing the most common usage scenario, step by step.}
+### 1) Build and run the `Application`
 
-```csharp
-// Minimal working example
+```c#
+Application application = ApplicationBuilder.Create()
+    .RegisterCommandsFrom(typeof(ReadCommand).Assembly) // Provide here the assembly containing your commands.
+    .Build();
+
+await application.RunAsync(args);
 ```
 
-## Demo Project
+### 2) Create your commands
 
-The repository includes a sample CLI project in `sources/ConsoleTools.Commando.Setup.Autofac.Demo` that demonstrates:
+```c#
+[NamedCommand("read", Description = "Display the content of a text file.")]
+internal class ReadCommand : IConsoleCommand
+{
+    [NamedParameter("file", ShortName = 'f', Description = "The full path of the file.")]
+    public string FilePath { get; set; }
 
-- {what it reads or processes}
-- {what it outputs}
+    public Task Execute()
+    {
+        ...
+    }
+}
+```
 
-You can use this project as a reference implementation.
+## Demo Projects
+
+The repository includes two sample CLI projects:
+
+- `sources/ConsoleTools.Commando.Setup.Autofac.Demo.Builder`: sets up the application with the `ApplicationBuilder`, the recommended approach.
+- `sources/ConsoleTools.Commando.Setup.Autofac.Demo`: sets up the application by registering Commando into an Autofac `ContainerBuilder` with `RegisterCommando`.
+
+You can use these projects as reference implementations.
 
 ## License
 

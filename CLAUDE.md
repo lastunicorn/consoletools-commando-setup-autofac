@@ -4,12 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-`ConsoleTools.Commando.Setup.Autofac` is a .NET library that configures a ConsoleTools.Commando application to use Autofac as its dependency injection container. It is published on nuget.org as `DustInTheWind.ConsoleTools.Commando.Setup.Autofac`.
+`ConsoleTools.Commando.Setup.Autofac` is a .NET library that configures a ConsoleTools.Commando application to use Autofac as its dependency injection container. It is published on nuget.org as `ConsoleTools.Commando.Setup.Autofac`, the package ID it had in the `ConsoleTools.Commando` repo. The assembly name and the root namespace keep the `DustInTheWind.` prefix.
 
-The solution `ConsoleTools.Commando.Setup.Autofac.slnx` has three projects under `sources/`:
+The solution `ConsoleTools.Commando.Setup.Autofac.slnx` has four projects under `sources/`:
 
 - `ConsoleTools.Commando.Setup.Autofac`: the library, the only project packed. Targets `net8.0`.
-- `ConsoleTools.Commando.Setup.Autofac.Demo`: a console app that uses the library. Targets `net10.0`.
+- `ConsoleTools.Commando.Setup.Autofac.Demo.Builder`: a console app that sets up the library with `ApplicationBuilder`. Targets `net10.0`.
+- `ConsoleTools.Commando.Setup.Autofac.Demo`: a console app that sets up the library with `RegisterCommando` on a `ContainerBuilder`. Targets `net10.0`.
 - `ConsoleTools.Commando.Setup.Autofac.Tests`: the tests (xunit v3).
 
 ## Commands
@@ -17,6 +18,7 @@ The solution `ConsoleTools.Commando.Setup.Autofac.slnx` has three projects under
 ```bash
 dotnet build ConsoleTools.Commando.Setup.Autofac.slnx -c Release
 dotnet test ConsoleTools.Commando.Setup.Autofac.slnx -c Release --no-build
+dotnet run --project sources/ConsoleTools.Commando.Setup.Autofac.Demo.Builder
 dotnet run --project sources/ConsoleTools.Commando.Setup.Autofac.Demo
 ```
 
