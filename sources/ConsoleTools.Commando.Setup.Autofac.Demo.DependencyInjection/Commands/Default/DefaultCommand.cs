@@ -1,4 +1,4 @@
-﻿namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.Commands.Default;
+﻿namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection.Commands.Default;
 
 [AnonymousCommand(Description = "Default command to be executed when no command name is specified.")]
 internal class DefaultCommand : IConsoleCommand<DefaultViewModel>

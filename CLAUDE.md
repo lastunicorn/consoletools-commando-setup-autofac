@@ -10,7 +10,7 @@ The solution `ConsoleTools.Commando.Setup.Autofac.slnx` has four projects under 
 
 - `ConsoleTools.Commando.Setup.Autofac`: the library, the only project packed. Targets `net8.0`.
 - `ConsoleTools.Commando.Setup.Autofac.Demo.Builder`: a console app that sets up the library with `ApplicationBuilder`. Targets `net10.0`.
-- `ConsoleTools.Commando.Setup.Autofac.Demo`: a console app that sets up the library with `RegisterCommando` on a `ContainerBuilder`. Targets `net10.0`.
+- `ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection`: a console app that sets up the library with `RegisterCommando` on a `ContainerBuilder`. Targets `net10.0`.
 - `ConsoleTools.Commando.Setup.Autofac.Tests`: the tests (xunit v3).
 
 ## Commands
@@ -19,7 +19,7 @@ The solution `ConsoleTools.Commando.Setup.Autofac.slnx` has four projects under 
 dotnet build ConsoleTools.Commando.Setup.Autofac.slnx -c Release
 dotnet test ConsoleTools.Commando.Setup.Autofac.slnx -c Release --no-build
 dotnet run --project sources/ConsoleTools.Commando.Setup.Autofac.Demo.Builder
-dotnet run --project sources/ConsoleTools.Commando.Setup.Autofac.Demo
+dotnet run --project sources/ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection
 ```
 
 ## Documentation

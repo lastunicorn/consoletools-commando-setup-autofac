@@ -1,6 +1,6 @@
 ﻿using Autofac;
 
-namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo;
+namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection;
 
 /// <summary>
 /// Note: The suggested setup approach is the one using <see cref="ApplicationBuilder"/>.

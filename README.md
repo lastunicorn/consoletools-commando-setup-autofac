@@ -59,7 +59,7 @@ internal class ReadCommand : IConsoleCommand
 The repository includes two sample CLI projects:
 
 - `sources/ConsoleTools.Commando.Setup.Autofac.Demo.Builder`: sets up the application with the `ApplicationBuilder`, the recommended approach.
-- `sources/ConsoleTools.Commando.Setup.Autofac.Demo`: sets up the application by registering Commando into an Autofac `ContainerBuilder` with `RegisterCommando`.
+- `sources/ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection`: sets up the application by registering Commando into an Autofac `ContainerBuilder` with `RegisterCommando`.
 
 You can use these projects as reference implementations.
 

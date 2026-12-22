@@ -1,4 +1,4 @@
-﻿namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.Commands.Dummy;
+﻿namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection.Commands.Dummy;
 
 internal class DummyView : ViewBase<DummyViewModel>
 {

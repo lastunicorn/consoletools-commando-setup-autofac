@@ -1,4 +1,4 @@
-﻿namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.Commands.ReadFile;
+﻿namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection.Commands.ReadFile;
 
 internal class ReadFileView : ViewBase<ReadFileViewModel>
 {

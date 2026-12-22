@@ -1,6 +1,6 @@
 <Solution>
 	<Project Path="sources/ConsoleTools.Commando.Setup.Autofac.Demo.Builder/ConsoleTools.Commando.Setup.Autofac.Demo.Builder.csproj" />
-	<Project Path="sources/ConsoleTools.Commando.Setup.Autofac.Demo/ConsoleTools.Commando.Setup.Autofac.Demo.csproj" />
+	<Project Path="sources/ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection/ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection.csproj" />
 	<Project Path="sources/ConsoleTools.Commando.Setup.Autofac.Tests/ConsoleTools.Commando.Setup.Autofac.Tests.csproj" />
 	<Project Path="sources/ConsoleTools.Commando.Setup.Autofac/ConsoleTools.Commando.Setup.Autofac.csproj" />
 </Solution>

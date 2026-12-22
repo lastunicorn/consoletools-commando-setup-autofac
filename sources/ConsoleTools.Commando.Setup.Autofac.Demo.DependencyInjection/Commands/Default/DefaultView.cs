@@ -1,4 +1,4 @@
-﻿namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.Commands.Default;
+﻿namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection.Commands.Default;
 
 internal class DefaultView : ViewBase<DefaultViewModel>
 {

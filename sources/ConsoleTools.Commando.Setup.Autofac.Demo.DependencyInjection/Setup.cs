@@ -1,7 +1,7 @@
 ﻿using System.Reflection;
 using Autofac;
 
-namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo;
+namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection;
 
 internal class Setup
 {
