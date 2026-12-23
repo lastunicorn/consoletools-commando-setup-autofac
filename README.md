@@ -42,7 +42,17 @@ internal static class Program
 }
 ```
 
-`RunAsync` builds the application, then runs it, and returns the exit code. A failure while building it, like a service registered in `ConfigureServices` that throws, is reported like a failure of a command: through the `HandleExceptions` handler, with exit code 1. `Build()` returns the `Application` instead, for an application that runs it itself.
+`RunAsync` builds the application, runs it, disposes the container, and returns the exit code. Disposing it disposes the services that it created, like files or connections, but not the instances given to `UseSyntax` or `UseConsoleOutput`. A failure while building the application, like a service registered in `ConfigureServices` that throws, is reported like a failure of a command: through the `HandleExceptions` handler, with exit code 1. So is a failure while disposing the container, once the run is over, which keeps the exit code of the run when it is not 0.
+
+`Build()` returns the `Application` instead, for an application that runs it itself. The builder then keeps the container: dispose the builder once the application has run.
+
+```c#
+await using ApplicationBuilder applicationBuilder = ApplicationBuilder.Create()
+    .RegisterCommandsFrom(typeof(ReadCommand).Assembly);
+
+Application application = applicationBuilder.Build();
+return await application.RunAsync(args);
+```
 
 ### 2) Create your commands
 

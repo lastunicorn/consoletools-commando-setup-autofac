@@ -14,12 +14,17 @@ internal static class ContainerBuilderExtensions
 			RegisterService(containerBuilder, registration);
 	}
 
+	/// <summary>
+	/// An instance belongs to whoever gave it, like the console output given to
+	/// <see cref="ApplicationBuilderBase{TBuilder}.UseConsoleOutput"/>, so the container does not dispose it.
+	/// </summary>
 	private static void RegisterService(ContainerBuilder containerBuilder, ServiceRegistration registration)
 	{
 		if (registration.Instance != null)
 		{
 			containerBuilder.RegisterInstance(registration.Instance)
-				.As(registration.ServiceType);
+				.As(registration.ServiceType)
+				.ExternallyOwned();
 		}
 		else if (registration.Factory != null)
 		{

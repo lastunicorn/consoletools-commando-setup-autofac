@@ -40,9 +40,10 @@ public class ApplicationBuilder : ApplicationBuilderBase<ApplicationBuilder>
 
 	/// <summary>
 	/// Registers the services in a new Autofac container, then runs the actions given to
-	/// <see cref="ConfigureServices"/>, and builds the container.
+	/// <see cref="ConfigureServices"/>, and builds the container. Disposing it disposes the services
+	/// that it created, but not the instances that it was given by Commando.
 	/// </summary>
-	protected override Func<Type, object> BuildContainer(IReadOnlyList<ServiceRegistration> registrations)
+	protected override BuiltContainer BuildContainer(IReadOnlyList<ServiceRegistration> registrations)
 	{
 		ContainerBuilder containerBuilder = new();
 		containerBuilder.RegisterServices(registrations);
@@ -51,6 +52,6 @@ public class ApplicationBuilder : ApplicationBuilderBase<ApplicationBuilder>
 			action(containerBuilder);
 
 		IContainer container = containerBuilder.Build();
-		return x => container.Resolve(x);
+		return new BuiltContainer(x => container.Resolve(x), container.DisposeAsync);
 	}
 }
