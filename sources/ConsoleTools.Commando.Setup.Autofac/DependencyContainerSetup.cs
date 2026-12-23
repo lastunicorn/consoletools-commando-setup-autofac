@@ -1,7 +1,5 @@
 ﻿using System.Reflection;
 using Autofac;
-using DustInTheWind.ConsoleTools.Commando.Metadata;
-using DustInTheWind.ConsoleTools.Commando.Routing;
 using DustInTheWind.ConsoleTools.Commando.Syntax;
 
 namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac;
@@ -28,26 +26,7 @@ public static class DependencyContainerSetup
 	/// </summary>
 	public static void RegisterCommando(this ContainerBuilder containerBuilder, Type commandParserType, params Assembly[] assemblies)
 	{
-		containerBuilder.RegisterType<EnhancedConsole>().AsSelf();
-
-		containerBuilder.RegisterType<CommandRouter>().AsSelf();
-		containerBuilder.RegisterType<CommandFactory>().As<ICommandFactory>();
-		containerBuilder.RegisterType(commandParserType).As<ICliSyntax>();
-
-		MetadataContext metadataContext = new();
-		metadataContext.LoadFromAssemblyContaining<MetadataContext>();
-		metadataContext.LoadFrom(assemblies);
-
-		metadataContext.Freeze();
-
-		containerBuilder.RegisterInstance(metadataContext).AsSelf().SingleInstance();
-
-		foreach (Type type in metadataContext.Commands.GetCommandTypes())
-			containerBuilder.RegisterType(type).AsSelf();
-
-		foreach (Type type in metadataContext.Views.GetViewTypes())
-			containerBuilder.RegisterType(type).AsSelf();
-
-		containerBuilder.RegisterType<Application>().AsSelf().SingleInstance();
+		IReadOnlyList<ServiceRegistration> registrations = CommandoServices.CreateRegistrations(commandParserType, assemblies);
+		containerBuilder.RegisterServices(registrations);
 	}
 }

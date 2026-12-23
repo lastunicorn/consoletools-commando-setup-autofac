@@ -4,14 +4,12 @@ namespace DustInTheWind.ConsoleTools.Commando.Setup.Autofac.Demo.Builder;
 
 internal static class Program
 {
-	public static async Task Main(string[] args)
+	public static async Task<int> Main(string[] args)
 	{
-		Application application = ApplicationBuilder.Create()
+		return await ApplicationBuilder.Create()
 			.RegisterCommandsFromAssemblyContaining(typeof(DummyCommand))
 			.HandleExceptions(HandleUnhandledApplicationException)
-			.Build();
-
-		await application.RunAsync(args);
+			.RunAsync(args);
 	}
 
 	/// <summary>

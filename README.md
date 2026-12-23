@@ -31,12 +31,18 @@ dotnet add package ConsoleTools.Commando.Setup.Autofac
 ### 1) Build and run the `Application`
 
 ```c#
-Application application = ApplicationBuilder.Create()
-    .RegisterCommandsFrom(typeof(ReadCommand).Assembly) // Provide here the assembly containing your commands.
-    .Build();
-
-await application.RunAsync(args);
+internal static class Program
+{
+    public static async Task<int> Main(string[] args)
+    {
+        return await ApplicationBuilder.Create()
+            .RegisterCommandsFrom(typeof(ReadCommand).Assembly) // Provide here the assembly containing your commands.
+            .RunAsync(args);
+    }
+}
 ```
+
+`RunAsync` builds the application, then runs it, and returns the exit code. A failure while building it, like a service registered in `ConfigureServices` that throws, is reported like a failure of a command: through the `HandleExceptions` handler, with exit code 1. `Build()` returns the `Application` instead, for an application that runs it itself.
 
 ### 2) Create your commands
 

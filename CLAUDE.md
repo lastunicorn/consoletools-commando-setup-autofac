@@ -22,6 +22,19 @@ dotnet run --project sources/ConsoleTools.Commando.Setup.Autofac.Demo.Builder
 dotnet run --project sources/ConsoleTools.Commando.Setup.Autofac.Demo.DependencyInjection
 ```
 
+## Architecture
+
+The library holds only what is specific to Autofac. The rest of the setup is in the core package, in the `DustInTheWind.ConsoleTools.Commando.Setup` namespace, the parent of the library's namespace, so it needs no `using`.
+
+- `ApplicationBuilder` derives from `ApplicationBuilderBase<ApplicationBuilder>`, which holds the metadata, the syntax and the handlers, and has the `RegisterCommandsFrom...` methods, `UseSyntax`, `HandleExceptions`, `HandleUsageErrors`, `Build` and `RunAsync`. The builder adds `Create()`, `ConfigureServices(Action<ContainerBuilder>)` and `BuildContainer`:
+  - `ConfigureServices` records the action. It runs when the application is built.
+  - `BuildContainer` registers the Commando services in a new `ContainerBuilder`, then runs the recorded actions, so that a service they register replaces the Commando one, builds the container and returns `x => container.Resolve(x)`.
+- `ContainerBuilderExtensions.RegisterServices` (internal) translates each `ServiceRegistration` of the core into an Autofac registration: `RegisterInstance`, or `RegisterType` with `SingleInstance()` or `InstancePerDependency()`. A `Factory` goes through `RegistrationBuilder.ForDelegate(serviceType, ...)` and `RegisterComponent`, because `Register(...)` gives the limit type `object`, which Autofac refuses for the service type. The context received by the delegate is valid only during the call, so the factory resolves through `context.Resolve<IComponentContext>()`, which stays valid.
+- `DependencyContainerSetup.RegisterCommando`, the legacy setup, registers `CommandoServices.CreateRegistrations(syntaxType, assemblies)` into the application's `ContainerBuilder`, with `PosixSyntax` by default.
+- The core registers its own `ICommandFactory`, which creates the commands and the views through the container. The library has none.
+
+A new builder setting goes in the core's base class, with no change here. Only a change to `ServiceRegistration` or to the `BuildContainer` contract needs one.
+
 ## Documentation
 
 - [doc/code-conventions.md](doc/code-conventions.md): the C# conventions, imported at the end of this file.
