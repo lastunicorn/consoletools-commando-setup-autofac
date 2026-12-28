@@ -71,6 +71,19 @@ jobs:
           # Assembly and file versions must be numeric, so they drop the prerelease label.
           echo "assembly_version=${version%%-*}" >> "$GITHUB_OUTPUT"
 
+      # The latest version of the changelog must be the one published, so a tag created before the
+      # release commit was pushed fails, instead of publishing the code of the previous version.
+      - name: Check changelog
+        shell: bash
+        env:
+          PACKAGE_VERSION: ${{ steps.version.outputs.package_version }}
+        run: |
+          latest="$(grep -m 1 '^## v' CHANGELOG.md | tr -d '\r' || true)"
+          if [ "$latest" != "## v$PACKAGE_VERSION" ] && [ "$latest" != "## v$PACKAGE_VERSION (breaking changes)" ]; then
+            echo "The latest version in CHANGELOG.md is '${latest#"## "}', not v$PACKAGE_VERSION. Release the changelog and push it before creating the tag."
+            exit 1
+          fi
+
       - name: Build
         run: |
           dotnet build ./ConsoleTools.Commando.Setup.Autofac.slnx -c Release --no-restore \
@@ -119,7 +132,13 @@ jobs:
         shell: bash
         run: |
           expected_version="${{ steps.version.outputs.package_version }}"
-          ls ./artifacts/*.nupkg | grep -E "\.${expected_version//./\\.}\.nupkg$" >/dev/null
+          for extension in nupkg snupkg; do
+            file="./artifacts/ConsoleTools.Commando.Setup.Autofac.$expected_version.$extension"
+            if [ ! -f "$file" ]; then
+              echo "Missing $file."
+              exit 1
+            fi
+          done
 
       # Trusted Publishing: exchanges the OIDC token for an API key valid for 1 hour, so it is
       # requested right before the push.
@@ -129,15 +148,12 @@ jobs:
         with:
           user: ${{ secrets.NUGET_USER }}
 
+      # Pushing a .nupkg pushes the .snupkg next to it too, so the symbol packages need no push of their own.
       - name: Push to NuGet.org
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
           dotnet nuget push "./artifacts/*.nupkg" \
-            --api-key "$NUGET_API_KEY" \
-            --source "https://api.nuget.org/v3/index.json" \
-            --skip-duplicate
-          dotnet nuget push "./artifacts/*.snupkg" \
             --api-key "$NUGET_API_KEY" \
             --source "https://api.nuget.org/v3/index.json" \
             --skip-duplicate
