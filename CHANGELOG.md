@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- [change] References ConsoleTools.Commando 3.0.1.
 - [change] The package has a new icon, the one of ConsoleTools.Commando: a C around a gold prompt
   chevron, on olive.
 
